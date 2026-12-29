@@ -1,0 +1,14 @@
+{
+  "name": "developer-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "npm run dev:server",
+    "dev:client": "npm run dev --workspace portfolio-client",
+    "dev:server": "npm run dev --workspace portfolio-api",
+    "build": "npm run build --workspace portfolio-client",
+    "seed": "npm run seed --workspace portfolio-api",
+    "start": "npm run start --workspace portfolio-api"
+  }
+}
