@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Bike, Check, ChevronLeft, ChevronRight, Code2, Database, Download, Github, Linkedin, Mail, Menu, Moon, PanelsTopLeft, Phone, Route, Send, ShieldCheck, Sun, X } from "lucide-react";
-import { useForm } from "react-hook-form";
+import { ArrowDown, ArrowRight, ArrowUpRight, Bike, ChevronLeft, ChevronRight, Code2, Database, Download, Github, Linkedin, Mail, Menu, Moon, PanelsTopLeft, Phone, Route, Send, ShieldCheck, Sun, X } from "lucide-react";
 import { usePortfolio } from "../context/PortfolioContext";
-import api, { resolveAssetUrl } from "../services/api";
 
 const links = ["Home", "About", "Services", "Skills", "Projects", "Experience", "Contact"];
 const reveal = (reduce) => reduce ? {} : { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.18 }, transition: { duration: 0.55, ease: "easeOut" } };
@@ -91,7 +89,7 @@ function Hero({ portfolio, reduce }) {
     <motion.div className="hero-visual" initial={reduce ? false : { opacity: 0, scale: .96 }} animate={reduce ? {} : { opacity: 1, scale: 1 }} transition={{ duration: .8, delay: .12 }}>
       <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
       <div className="hero-portrait-frame">
-        {portfolio.profileImage ? <img className="hero-portrait" src={resolveAssetUrl(portfolio.profileImage)} alt={`Photo of ${portfolio.name} working at a laptop`} /> : <div className="hero-portrait-fallback" aria-label={`${portfolio.name} initials`}>{portfolio.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}</div>}
+        {portfolio.profileImage ? <img className="hero-portrait" src={portfolio.profileImage} alt={`Photo of ${portfolio.name} working at a laptop`} /> : <div className="hero-portrait-fallback" aria-label={`${portfolio.name} initials`}>{portfolio.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}</div>}
         <div className="hero-profile-role">{portfolio.role}</div>
       </div>
       <div className="floating-chip chip-react"><span>◈</span> React</div>
@@ -157,12 +155,12 @@ function Projects({ projects, reduce }) {
     <div className="projects-heading"><div><span className="eyebrow"><span className="eyebrow-dot" /> FEATURED WORK</span><h2>Selected projects</h2></div><button className="button button-outline project-view-all" onClick={() => setShowAll((value) => !value)}>{showAll ? "Show featured" : "View all projects"} <ArrowRight size={15} /></button></div>
     {showAll && <div className="project-toolbar"><div className="filter-tabs" role="group" aria-label="Filter projects">{filters.map((filter) => <button key={filter} className={category === filter ? "active" : ""} onClick={() => setCategory(filter)}>{filter}</button>)}</div><label className="project-search"><span className="sr-only">Search projects</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search projects" /></label></div>}
     <div className="projects-grid">{shown.slice(0, showAll ? shown.length : 3).map((project, index) => <motion.article className="project-card" key={project._id || project.title} {...reveal(reduce)} transition={{ delay: index * .07 }}>
-      <button type="button" onClick={() => setSelectedProject(project)} className="project-image" aria-label={`View ${project.title} details`}><img src={resolveAssetUrl(project.image) || fallbackImage} alt="" loading="lazy" /><span className="project-open"><ArrowUpRight size={19} /></span></button>
+      <button type="button" onClick={() => setSelectedProject(project)} className="project-image" aria-label={`View ${project.title} details`}><img src={project.image || fallbackImage} alt="" loading="lazy" /><span className="project-open"><ArrowUpRight size={19} /></span></button>
       <div className="project-info"><div className="project-title-line"><span className="project-category">{project.category || "Product"}</span>{project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} source code`}><Github size={17} /></a>}</div><h3>{project.title}</h3><p>{project.description}</p><div className="tech-tags">{(project.technologies || []).map((tech) => <span key={tech}>{tech}</span>)}</div><button className="project-detail-link" onClick={() => setSelectedProject(project)}>View details <ArrowUpRight size={14} /></button></div>
     </motion.article>)}</div>
     {!shown.length && <p className="empty-state">No projects match that search. Try another term.</p>}
     {githubUrl && <div className="projects-cta"><a className="button button-outline" href={githubUrl} target="_blank" rel="noreferrer">More on GitHub <ArrowUpRight size={16} /></a></div>}
-    {selectedProject && <div className="project-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null); }}><article className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"><button className="icon-button project-modal-close" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X size={18} /></button><img src={resolveAssetUrl(selectedProject.image) || fallbackImage} alt="" /><span className="project-category">{selectedProject.category}</span><h3 id="project-modal-title">{selectedProject.title}</h3><p>{selectedProject.description}</p>{selectedProject.highlights?.length > 0 && <ul className="project-highlights">{selectedProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}<div className="tech-tags">{(selectedProject.technologies || []).map((tech) => <span key={tech}>{tech}</span>)}</div><div className="project-modal-actions">{selectedProject.githubUrl && <a className="button button-outline" href={selectedProject.githubUrl} target="_blank" rel="noreferrer"><Github size={15} /> Source code</a>}{selectedProject.liveUrl && <a className="button button-primary" href={selectedProject.liveUrl} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={15} /></a>}</div></article></div>}
+    {selectedProject && <div className="project-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null); }}><article className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"><button className="icon-button project-modal-close" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X size={18} /></button><img src={selectedProject.image || fallbackImage} alt="" /><span className="project-category">{selectedProject.category}</span><h3 id="project-modal-title">{selectedProject.title}</h3><p>{selectedProject.description}</p>{selectedProject.highlights?.length > 0 && <ul className="project-highlights">{selectedProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}<div className="tech-tags">{(selectedProject.technologies || []).map((tech) => <span key={tech}>{tech}</span>)}</div><div className="project-modal-actions">{selectedProject.githubUrl && <a className="button button-outline" href={selectedProject.githubUrl} target="_blank" rel="noreferrer"><Github size={15} /> Source code</a>}{selectedProject.liveUrl && <a className="button button-primary" href={selectedProject.liveUrl} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={15} /></a>}</div></article></div>}
   </div></section>;
 }
 
@@ -218,7 +216,7 @@ function Testimonials({ testimonials, reduce }) {
       <div className="quote-mark">“</div>
       <div className="stars" aria-label={`${current.rating || 5} out of 5 stars`}>{"★".repeat(current.rating || 5)}</div>
       <blockquote>{current.quote || current.feedback}</blockquote>
-      <div className="testimonial-person"><img src={resolveAssetUrl(current.image) || "https://i.pravatar.cc/100?img=44"} alt="" loading="lazy" /><div><strong>{current.name}</strong><span>{current.designation || current.role}</span></div>
+      <div className="testimonial-person">{current.image ? <img src={current.image} alt="" loading="lazy" /> : <span className="testimonial-avatar-fallback" aria-hidden="true">{current.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}</span>}<div><strong>{current.name}</strong><span>{current.designation || current.role}</span></div>
         <div className="testimonial-arrows"><button aria-label="Previous testimonial" onClick={() => setIndex((index + testimonials.length - 1) % testimonials.length)}><ChevronLeft size={17} /></button><button aria-label="Next testimonial" onClick={() => setIndex((index + 1) % testimonials.length)}><ChevronRight size={17} /></button></div>
       </div>
     </motion.div>
@@ -226,22 +224,49 @@ function Testimonials({ testimonials, reduce }) {
 }
 
 function Contact({ portfolio }) {
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm();
-  const [notice, setNotice] = useState(null);
-  const onSubmit = async (data) => {
-    setNotice("");
-    try { const response = await api.post("/contact", data); setNotice({ type: "success", text: response.data.message || "Thanks for reaching out. I’ll be in touch soon." }); reset(); }
-    catch (error) { setNotice({ type: "error", text: error.response?.data?.message || "Message could not be sent. Please email me directly." }); }
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submission, setSubmission] = useState(null);
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setIsSubmitting(true);
+    setSubmission(null);
+    try {
+      const response = await fetch("/api/telegram-contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          subject: formData.get("subject"),
+          message: formData.get("message")
+        })
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        setSubmission({ type: "error", message: result.error || "Your message could not be sent. Please try again." });
+        return;
+      }
+      form.reset();
+      setSubmission({ type: "success", message: "Message sent. Thanks for getting in touch!" });
+    } catch (error) {
+      console.error("Contact form submission failed.", error);
+      setSubmission({ type: "error", message: `We couldn't send your message. Please email ${portfolio.email} instead.` });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   return <section className="section container contact-section" id="contact">
     <div className="contact-intro"><span className="eyebrow"><span className="eyebrow-dot" /> LET’S CONNECT</span><h2>Let’s make<br />something <span className="gradient-text">matter.</span></h2><p>Have an opportunity, a question, or just want to say hello? Get in touch.</p><a className="contact-email" href={`mailto:${portfolio.email}`}><Mail size={17} />{portfolio.email}<ArrowUpRight size={16} /></a>{portfolio.phone && <a className="contact-email" href={`tel:${portfolio.phone}`}><Phone size={17} />{portfolio.phone}<ArrowUpRight size={16} /></a>}<div className="contact-location"><span>BASED IN</span><strong>{portfolio.location}</strong></div></div>
-    <form className="contact-form" onSubmit={handleSubmit(onSubmit)} noValidate><div className="form-topline"><span>01 — SAY HELLO</span><span>Usually replies in 1–2 days</span></div>
-      <label>Your name<input {...register("name", { required: "Please enter your name.", maxLength: 100 })} placeholder="Jane Smith" />{errors.name && <small>{errors.name.message}</small>}</label>
-      <label>Email address<input type="email" {...register("email", { required: "Please enter your email.", pattern: { value: /^\S+@\S+\.\S+$/, message: "Enter a valid email address." } })} placeholder="jane@company.com" />{errors.email && <small>{errors.email.message}</small>}</label>
-      <label>What’s on your mind?<input {...register("subject", { required: "Add a subject.", maxLength: 150 })} placeholder="A new project, a question..." />{errors.subject && <small>{errors.subject.message}</small>}</label>
-      <label>A little more detail<textarea rows="3" {...register("message", { required: "Tell me a little about it.", minLength: { value: 10, message: "Please add a bit more detail." }, maxLength: 5000 })} placeholder="Tell me about what you’re working on..." />{errors.message && <small>{errors.message.message}</small>}</label>
-      <button className="button button-primary send-button" type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending..." : "Send message"}{isSubmitting ? <span className="mini-spinner" /> : <Send size={16} />}</button>
-      {notice && <p className={`form-notice ${notice.type}`} role="status">{notice.type === "success" ? <Check size={16} /> : null}{notice.text}</p>}
+    <form className="contact-form" onSubmit={onSubmit} aria-busy={isSubmitting}><div className="form-topline"><span>01 — SAY HELLO</span><span>Delivers to Telegram</span></div>
+      <label>Your name<input name="name" required maxLength="100" placeholder="Your name" /></label>
+      <label>Email address<input name="email" type="email" required maxLength="254" placeholder="you@example.com" /></label>
+      <label>What’s on your mind?<input name="subject" required maxLength="150" placeholder="A new project, a question..." /></label>
+      <label>A little more detail<textarea name="message" rows="3" required minLength="10" maxLength="3000" placeholder="Tell me about what you’re working on..." /></label>
+      {submission && <p className={`form-notice ${submission.type}`} role={submission.type === "error" ? "alert" : "status"}>{submission.message}</p>}
+      <button className="button button-primary send-button" type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending..." : "Send message"} <Send size={16} /></button>
     </form>
     <aside className="contact-art"><Mail size={43} /><strong>Let’s create<br />something great<br />together.</strong></aside>
   </section>;

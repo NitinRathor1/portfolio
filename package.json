@@ -2,13 +2,15 @@
   "name": "developer-portfolio",
   "private": true,
   "version": "1.0.0",
-  "workspaces": ["client", "server"],
+  "workspaces": [
+    "client"
+  ],
   "scripts": {
-    "dev": "npm run dev:server",
-    "dev:client": "npm run dev --workspace portfolio-client",
-    "dev:server": "npm run dev --workspace portfolio-api",
+    "dev": "npm run dev --workspace portfolio-client",
     "build": "npm run build --workspace portfolio-client",
-    "seed": "npm run seed --workspace portfolio-api",
-    "start": "npm run start --workspace portfolio-api"
+    "preview": "npm run preview --workspace portfolio-client"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
   }
 }

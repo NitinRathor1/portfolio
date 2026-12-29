@@ -3,7 +3,6 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { usePortfolio } from "./context/PortfolioContext";
 
 const Home = lazy(() => import("./pages/Home.jsx"));
-const Admin = lazy(() => import("./pages/Admin.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 const Resume = lazy(() => import("./pages/Resume.jsx"));
 
@@ -19,7 +18,6 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home theme={theme} setTheme={setTheme} />} />
       <Route path="/resume" element={<Resume />} />
-      <Route path="/admin/*" element={<Admin />} />
       <Route path="/404" element={<NotFound />} />
       <Route path="*" element={<Navigate to="/404" replace />} />
     </Routes>
