@@ -18,20 +18,6 @@ const samples = {
   },
   projects: [
     {
-      _id: "p6",
-      title: "Safe Safar",
-      category: "Full Stack",
-      description: "A carpooling and ride-sharing platform connecting drivers and passengers travelling towards similar destinations.",
-      technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "Cashfree Secure ID"],
-      highlights: [
-        "Driver and passenger registration, profiles, and verification.",
-        "Create, search, book, and manage rides, including bike pooling, car pooling, and short-distance trips.",
-        "Safety-focused experience with Cashfree Secure ID integration for KYC verification."
-      ],
-      image: "/images/safe-safar-concept.svg",
-      featured: true
-    },
-    {
       _id: "p3",
       title: "E-commerce Mobile App",
       category: "Full Stack",

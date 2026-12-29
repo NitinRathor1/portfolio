@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Bike, ChevronLeft, ChevronRight, Code2, Database, Download, Github, Linkedin, Mail, Menu, Moon, PanelsTopLeft, Phone, Route, Send, ShieldCheck, Sun, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Code2, Database, Download, Github, Linkedin, Mail, Menu, Moon, PanelsTopLeft, Phone, Send, Sun, X } from "lucide-react";
 import { usePortfolio } from "../context/PortfolioContext";
 
 const links = ["Home", "About", "Services", "Skills", "Projects", "Experience", "Contact"];
@@ -171,41 +171,6 @@ function Services({ services, reduce }) {
   </section>;
 }
 
-function Startup({ reduce }) {
-  const highlights = [
-    { icon: <Route />, title: "Shared rides", copy: "Create, discover, book, and manage rides heading in a similar direction." },
-    { icon: <Bike />, title: "Carpool & bike pool", copy: "Support for car pooling, bike pooling, and short-distance journeys." },
-    { icon: <ShieldCheck />, title: "Safety by design", copy: "Driver and passenger verification with Cashfree Secure ID for KYC." }
-  ];
-  return <section className="section startup-section" id="startup">
-    <div className="container">
-      <SectionHeading eyebrow="STARTUP & ENTREPRENEURSHIP" title={<>My Startup & <span className="muted-title">Business Ventures.</span></>} copy="Building practical technology for the way people move." />
-      <div className="startup-grid">
-        <motion.div className="startup-story" {...reveal(reduce)}>
-          <div className="startup-product-brand">
-            <span className="startup-logo-mark"><Route size={23} /></span>
-            <span><small>FEATURED PRODUCT & BRAND</small><strong>Safe Safar</strong></span>
-            <span className="startup-category">MOBILITY TECH</span>
-          </div>
-          <p className="startup-description">Safe Safar is a carpooling and ride-sharing platform that connects drivers and passengers travelling towards similar destinations. The goal is to make shared transportation more accessible, convenient, and reliable.</p>
-          <div className="startup-identity">
-            <div><span>BUSINESS VENTURE</span><strong>Anti Bikli Ventures</strong></div>
-            <div><span>PRODUCT & BRAND</span><strong>Safe Safar</strong></div>
-            <div><span>CATEGORY</span><strong>Mobility Technology · Carpooling · Ride Sharing</strong></div>
-          </div>
-          <div className="startup-stack"><span>TECHNOLOGY & INTEGRATIONS</span><div className="tech-tags">{["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "Cashfree Secure ID"].map((item) => <span key={item}>{item}</span>)}</div></div>
-          <a className="text-link" href="#projects">Explore Safe Safar in projects <ArrowRight size={15} /></a>
-        </motion.div>
-        <motion.div className="startup-preview" {...reveal(reduce)}>
-          <img src="/images/safe-safar-concept.svg" alt="Safe Safar brand and illustrative mobile app screens for ride search and ride matches" loading="lazy" />
-          <p><span className="preview-dot" /> Illustrative product concept · not a live-app screenshot</p>
-        </motion.div>
-      </div>
-      <div className="startup-highlights">{highlights.map((item, index) => <motion.article className="startup-highlight" key={item.title} {...reveal(reduce)} transition={{ delay: index * .07 }}><span className="startup-highlight-icon">{item.icon}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div></motion.article>)}</div>
-    </div>
-  </section>;
-}
-
 function Testimonials({ testimonials, reduce }) {
   const [index, setIndex] = useState(0);
   if (!testimonials.length) return null;
@@ -280,5 +245,5 @@ function Footer({ portfolio }) {
 export default function Home({ theme, setTheme }) {
   const { portfolio, projects, skills, experience, education, services, testimonials } = usePortfolio();
   const reduce = useReducedMotion();
-  return <><div className="scroll-progress" /><Navbar theme={theme} setTheme={setTheme} name={portfolio.name} resumeUrl={portfolio.resumeUrl} /><main><Hero portfolio={portfolio} reduce={reduce} /><About portfolio={portfolio} projects={projects} skills={skills} reduce={reduce} /><Services services={services} reduce={reduce} /><Skills skills={skills} reduce={reduce} /><Projects projects={projects} reduce={reduce} /><Experience experience={experience} education={education} reduce={reduce} /><details className="more-details container" id="more-details"><summary>More about my startup</summary><Startup reduce={reduce} /></details><Testimonials testimonials={testimonials} reduce={reduce} /><Contact portfolio={portfolio} /></main><Footer portfolio={portfolio} /></>;
+  return <><div className="scroll-progress" /><Navbar theme={theme} setTheme={setTheme} name={portfolio.name} resumeUrl={portfolio.resumeUrl} /><main><Hero portfolio={portfolio} reduce={reduce} /><About portfolio={portfolio} projects={projects} skills={skills} reduce={reduce} /><Services services={services} reduce={reduce} /><Skills skills={skills} reduce={reduce} /><Projects projects={projects} reduce={reduce} /><Experience experience={experience} education={education} reduce={reduce} /><Testimonials testimonials={testimonials} reduce={reduce} /><Contact portfolio={portfolio} /></main><Footer portfolio={portfolio} /></>;
 }
