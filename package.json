@@ -2,12 +2,16 @@
   "name": "developer-portfolio",
   "private": true,
   "version": "1.0.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "workspaces": [
     "client"
   ],
   "scripts": {
     "dev": "npm run dev --workspace portfolio-client",
     "build": "npm run build --workspace portfolio-client",
+    "vercel-build": "npm run build",
     "preview": "npm run preview --workspace portfolio-client"
   },
   "dependencies": {
