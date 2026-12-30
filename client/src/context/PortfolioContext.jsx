@@ -18,6 +18,16 @@ const samples = {
   },
   projects: [
     {
+      _id: "p6",
+      title: "Spotify Clone App",
+      category: "Frontend",
+      description: "A responsive music streaming interface inspired by Spotify, featuring playlists, albums, search, and playback controls.",
+      technologies: ["React.js", "JavaScript", "HTML", "CSS"],
+      highlights: ["Browse playlists and music collections in a Spotify-inspired layout.", "Search and filter tracks with a responsive interface.", "Interactive play, pause, next, previous, and volume controls."],
+      image: "/images/spotify-clone-concept.svg",
+      featured: true
+    },
+    {
       _id: "p3",
       title: "E-commerce Mobile App",
       category: "Full Stack",
